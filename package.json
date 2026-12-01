@@ -40,13 +40,13 @@
     "epoll": "^4.0.2"
   },
   "devDependencies": {
-    "@tsconfig/strictest": "2.0.8",
-    "@types/node": "26.6.6",
+    "@tsconfig/strictest": "2.0.9",
+    "@types/node": "26.6.11",
     "husky": "9.1.7",
-    "lint-staged": "17.6.0",
-    "oxfmt": "0.75.0",
-    "oxlint": "1.90.0",
-    "oxlint-tsgolint": "7.0.2005",
+    "lint-staged": "17.6.2",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2009",
     "typescript": "7.0.2"
   }
 }
