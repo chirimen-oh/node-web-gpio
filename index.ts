@@ -354,8 +354,6 @@ export class GPIOPort extends EventEmitter {
    */
   async #watch(options: ExportOptions | undefined): Promise<void> {
     const edge = options?.edge ?? "both";
-    const risingEnabled = edge === "both" || edge === "rising";
-    const fallingEnabled = edge === "both" || edge === "falling";
 
     await fs.writeFile(
       path.join(SysfsGPIOPath, this.portName, "active_low"),
@@ -374,16 +372,16 @@ export class GPIOPort extends EventEmitter {
     // 監視開始前に一度読んでおき、開始直後に偽の change イベントが発火するのを防ぐ
     this.#value = readValue();
 
-    const notify = (): void => {
-      const value = readValue();
-      if ((value === 0 && fallingEnabled) || (value === 1 && risingEnabled)) {
-        if (this.#value !== value) {
-          this.#value = value;
-          this.emit("change", { value, port: this });
-        }
-      }
-    };
     const debounceMs = options?.debounce ?? 0;
+
+    const notify = (): void => {
+      if (this.#fileHandle === undefined) return;
+      const value = ({ falling: 0, rising: 1, both: this.#value === 1 ? 0 : 1 } as const)[edge];
+      if ((edge === "both" || debounceMs > 0) && readValue() !== value) return;
+      this.#value = value;
+      this.emit("change", { value, port: this });
+    };
+
     const notifyDebounced = debounceMs > 0 ? debounce(notify, debounceMs) : notify;
 
     this.#epoll = new Epoll((error) => {
