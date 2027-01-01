@@ -41,12 +41,12 @@
   },
   "devDependencies": {
     "@tsconfig/strictest": "2.0.9",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "husky": "9.1.7",
-    "lint-staged": "17.6.2",
-    "oxfmt": "0.80.0",
-    "oxlint": "1.95.0",
-    "oxlint-tsgolint": "7.0.2009",
-    "typescript": "7.0.2"
+    "lint-staged": "17.7.1",
+    "oxfmt": "0.85.0",
+    "oxlint": "1.100.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "typescript": "7.1.2"
   }
 }
